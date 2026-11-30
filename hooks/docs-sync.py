@@ -4,11 +4,12 @@
 Every rule comes from a `REPEAT docs` line in wisor's LOG.md (F1), where the user had to ask
 "sync the docs" by hand:
 
-  R1  new shared building block (e.g. presentation/http/http-error.ts) → CLAUDE.md or an ADR
-  R2  file outside the documented slice structure (e.g. hooks/budget.ts that isn't a hook) → CLAUDE.md
-  R3  a backend DTO changed but its web mirror features/*/types.ts did not (CLAUDE.md «apps/web»)
+  R1  new shared building block (e.g. presentation/http/http-error.ts) → CLAUDE.md, .claude/rules/ or an ADR
+  R2  file outside the documented slice structure (e.g. hooks/budget.ts that isn't a hook) → CLAUDE.md or .claude/rules/
+  R3  a backend DTO changed but its web mirror features/*/types.ts did not (.claude/rules/web.md)
 
-R1/R2 count a file as documented only when text *added* to CLAUDE.md, ARCHITECTURE.md or docs/adr/
+R1/R2 count a file as documented only when text *added* to CLAUDE.md, ARCHITECTURE.md, .claude/rules/
+or docs/adr/
 in the uncommitted changes names that file (`http-error.ts`, `http-error` or `HttpError`). "Some doc
 changed" is not enough: skills don't commit between steps, so an unrelated CLAUDE.md edit from an
 earlier step would otherwise silence the hook for the rest of the feature (that is how F1's P5 slipped).
@@ -53,7 +54,7 @@ TEST_FILE = re.compile(r"\.test\.tsx?$")
 
 
 def is_doc(path):
-    return path in ("CLAUDE.md", "ARCHITECTURE.md") or path.startswith("docs/adr/")
+    return path in ("CLAUDE.md", "ARCHITECTURE.md") or path.startswith(("docs/adr/", ".claude/rules/"))
 
 
 def added_doc_text(root, changes):
@@ -98,7 +99,8 @@ def is_documented(path, doc_text):
 
 def check_shared_blocks(added):
     return [
-        "R1 new shared building block `{}` — describe it in CLAUDE.md (or an ADR) so the next slice reuses "
+        "R1 new shared building block `{}` — describe it in CLAUDE.md, a .claude/rules/ file or an ADR so the next "
+        "slice reuses "
         "it instead of re-inventing it.".format(p)
         for p in added
         if not TEST_FILE.search(p) and any(re.search(rx, p) for rx in SHARED_BUILDING_BLOCK)
@@ -113,7 +115,7 @@ def check_slice_structure(added):
             if m and not re.fullmatch(allowed_rx, p[m.end():]):
                 problems.append(
                     "R2 `{}` is outside the documented slice structure — move it to a documented place, or add "
-                    "the new pattern to CLAUDE.md.".format(p)
+                    "the new pattern to CLAUDE.md or the matching .claude/rules/ file.".format(p)
                 )
                 break
     return problems
@@ -144,7 +146,7 @@ def check_dto_mirrors(root, modified, changed):
         mirrors = web_mirrors(root, m.group(1))
         if mirrors and not any(x in changed for x in mirrors):
             problems.append(
-                "R3 `{}` changed but its web mirror {} did not (CLAUDE.md «apps/web»: update in the same "
+                "R3 `{}` changed but its web mirror {} did not (.claude/rules/web.md: update in the same "
                 "change). If the request/response shape is unchanged, say so and finish.".format(
                     p, ", ".join("`{}`".format(x) for x in mirrors)
                 )

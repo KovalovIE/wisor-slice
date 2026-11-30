@@ -161,6 +161,11 @@ class DocsSyncF1ReplayTest(HookTestCase):
         write(self.root, "apps/api/src/presentation/http/http-error.ts")
         self.assertIsNone(self.stop())
 
+    def test_rules_file_naming_the_file_counts_as_documented(self):
+        write(self.root, ".claude/rules/web.md", "- `hooks/` holds hooks only; pure helpers go to `budget.ts`…\n")
+        write(self.root, "apps/web/src/features/categorization/categories-page/hooks/budget.ts")
+        self.assertIsNone(self.stop())
+
     def test_p9_budget_blocks_although_claude_md_has_unrelated_edits(self):
         write(self.root, "CLAUDE.md", self.UNRELATED_CLAUDE_MD_EDIT + "- monthlyBudget is optional\n")
         write(self.root, "apps/web/src/features/categorization/categories-page/hooks/budget.ts")

@@ -13,7 +13,7 @@ disable-model-invocation: true
 Arguments: `$ARGUMENTS`
 
 The reference implementation is **`apps/web/src/features/categorization/`** (categories page). Mirror its
-structure and conventions (`CLAUDE.md` «apps/web»), replacing the entity, BC and route. Read each reference
+structure and conventions (`.claude/rules/web.md`), replacing the entity, BC and route. Read each reference
 file before writing its counterpart.
 
 ## Files

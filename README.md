@@ -64,7 +64,7 @@ from the codebase.
 
 | Hook | Event / matcher | Condition | Effect |
 |---|---|---|---|
-| `docs-sync` | `Stop` | Uncommitted changes contain: **R1** a new shared building block (`*/shared/`, a new file directly in `presentation/http/`, non-repository persistence code), or **R2** a new file outside the documented slice structure (e.g. a non-hook file in `hooks/`) — that no line *added* to `CLAUDE.md`, `ARCHITECTURE.md` or `docs/adr/` names (`http-error.ts`, `http-error` or `HttpError`); **R3** a modified backend `*.dto.ts` whose web mirror `features/*/types.ts` (the file that names the DTO) didn't change. | Returns `decision: "block"` with the list of problems, so Claude updates the docs before ending the turn. Blocks once per stop (`stop_hook_active`), so "no doc change needed" is still possible. |
+| `docs-sync` | `Stop` | Uncommitted changes contain: **R1** a new shared building block (`*/shared/`, a new file directly in `presentation/http/`, non-repository persistence code), or **R2** a new file outside the documented slice structure (e.g. a non-hook file in `hooks/`) — that no line *added* to `CLAUDE.md`, `ARCHITECTURE.md`, `.claude/rules/` or `docs/adr/` names (`http-error.ts`, `http-error` or `HttpError`); **R3** a modified backend `*.dto.ts` whose web mirror `features/*/types.ts` (the file that names the DTO) didn't change. | Returns `decision: "block"` with the list of problems, so Claude updates the docs before ending the turn. Blocks once per stop (`stop_hook_active`), so "no doc change needed" is still possible. |
 | `probe-guard` | `PreToolUse`, `Bash` | **B1** `node`/`tsx`/`ts-node`/`bun`/`deno` running a `.js`/`.ts`/`.mts` file from `/tmp`, `$TMPDIR` or the session scratchpad — also when the path is in a variable assigned in the same command (`S=… && npx tsx $S/x.ts`); **B2** `tsc` given explicit `.ts`/`.tsx`/`.mts`/`.cts` files. | Denies the call (`permissionDecision: "deny"`) and points Claude to a real test plus `make test-unit` / `make test-web`, or to the project typecheck. |
 
 Every block is appended to `${CLAUDE_PLUGIN_DATA}/hook-events.log` (tab-separated: time, hook, decision,
@@ -92,7 +92,7 @@ details) — the evidence trail for the capstone log.
 ### Development
 
 ```bash
-python3 -m unittest discover -s tests -v   # 28 tests, incl. replays of the verbatim F1 events
+python3 -m unittest discover -s tests -v   # 29 tests, incl. replays of the verbatim F1 events
 claude plugin validate . --strict          # marketplace (and the plugin entry it points to)
 claude plugin validate .claude-plugin/plugin.json --strict
 ```

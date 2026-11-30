@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2] - 2026-11-30
+
+### Changed
+
+- `docs-sync` R1/R2 accept text added to `.claude/rules/` as documentation, like `CLAUDE.md` and `docs/adr/`:
+  wisor moved its `apps/web` conventions to `.claude/rules/web.md` (loaded only for `apps/web/**`). R3 and the
+  `slice-web` / `slice-ship` skills point there instead of `CLAUDE.md` «apps/web».
+
 ## [0.1.1] - 2026-10-11
 
 ### Fixed

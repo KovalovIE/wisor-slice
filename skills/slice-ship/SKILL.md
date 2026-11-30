@@ -23,8 +23,9 @@ it**. At most **3** fix rounds — then stop and report what is still failing an
 
 ## 2. Docs
 
-Look at `git status` / `git diff --stat` and check the change against `CLAUDE.md`:
-- a new convention or shared building block → a line in `CLAUDE.md`;
+Look at `git status` / `git diff --stat` and check the change against `CLAUDE.md` and `.claude/rules/`:
+- a new convention or shared building block → a line in `CLAUDE.md`, or in `.claude/rules/web.md` for
+  `apps/web` conventions;
 - an architectural decision (new dependency, new cross-cutting mechanism) → an ADR in `docs/adr/`;
 - a changed backend DTO → its mirror `apps/web/src/features/*/types.ts` in the same change.
 
